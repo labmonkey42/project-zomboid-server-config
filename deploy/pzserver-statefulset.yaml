@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pzserver
+spec:
+  serviceName: "pzserver"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pzserver
+  template:
+    metadata:
+      labels:
+        app: pzserver
+    spec:
+      containers:
+      - name: pzserver
+        image: gameservermanagers/gameserver:pz
+        ports:
+        - name: pzserver-16261
+          containerPort: 16261
+          protocol: UDP
+        - name: pzserver-16262
+          containerPort: 16262
+          protocol: UDP
+        - name: pzserver-27015
+          containerPort: 27015
+          protocol: TCP
+        volumeMounts:
+        - name: pz-data
+          mountPath: /data
+  volumeClaimTemplates:
+  - metadata:
+      name: pz-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Gi
