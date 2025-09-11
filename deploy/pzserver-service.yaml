@@ -15,4 +15,3 @@ spec:
       protocol: UDP
       targetPort: 16262
   type: LoadBalancer
-  # externalTrafficPolicy: Local
